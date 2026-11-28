@@ -10,9 +10,9 @@ $routes->get('/shop', 'Shop::index');
 $routes->get('/shop/product/(:segment)/(:any)', 'Shop::product/$1/$2');
 
 $routes->add('product/(:any)/(:any)', 'Shop::product/$1/$2');
-$routes->add('blog', function() {
-    return "<h2>This is a blog.</h2>";
-});
+
+$routes->add('blog', 'Blog::index');
+$routes->add('blog/post', 'Blog::post');
 
 $routes->group('admin', function($routes){
     $routes->add('user', 'Admin\Users::index');
