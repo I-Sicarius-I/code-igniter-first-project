@@ -7,7 +7,7 @@ class Shop extends BaseController
         return view('shop');
     }
 
-    public function product($type, $productId): void
+    public function product($type = 'laptop', $productId = 'Dell'): void
     {
         echo '<h2>This is a product : '.$type.' with an id of '.$productId.'</h2>';
         //return view('product');
