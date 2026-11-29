@@ -5,7 +5,7 @@ namespace App\Controllers;
 
 class Blog extends BaseController
 {
-    public function index(): void
+    public function index(): string
     {  
         $data = [
             'meta_title' => 'Codeigniter 4 Blog',
@@ -16,9 +16,7 @@ class Blog extends BaseController
         $data['posts'] = $posts;
 
 
-        echo view('templates/header', $data);
-        echo view('blog', $data);
-        echo view('templates/footer');
+        return view('blog', $data);
     }
 
     public function post(){
@@ -26,8 +24,7 @@ class Blog extends BaseController
             'meta_title' => 'Codeigniter 4 Single Post',
             'simple_title' => 'This is a Single Post Page'
         ]; 
-        echo view('templates/header', $data);
-        echo view('single_post', $data);
-        echo view('templates/footer');
+        
+        return view('single_post', $data);
     }
 }
