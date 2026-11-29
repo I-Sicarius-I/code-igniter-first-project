@@ -11,6 +11,16 @@ $routes->get('/shop/product/(:segment)/(:any)', 'Shop::product/$1/$2');
 
 $routes->add('product/(:any)/(:any)', 'Shop::product/$1/$2');
 
+$routes->group('blog', function($routes){
+    $routes->add('/', 'Blog::index');
+    $routes->add('post/(:num)', 'Blog::post/$1');
+    $routes->get('new', 'Blog::new');
+    $routes->post('new', 'Blog::new');
+    $routes->get('edit/(:num)', 'Blog::edit/$1');
+    $routes->post('edit/(:num)', 'Blog::edit/$1');
+    $routes->get('delete/(:num)', 'Blog::delete/$1');
+});
+
 $routes->add('blog', 'Blog::index');
 $routes->add('blog/post', 'Blog::post');
 
